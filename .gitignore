@@ -1,4 +1,20 @@
+# Virtual envs
+venv/
+venv310_real/
+env/
+.venv/
+
+# Videos / media
 VideoGestures/
+video_gestures/
+videos/
 *.mp4
 *.mov
 *.avi
+*.mkv
+
+# Python caches, editor, etc
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
