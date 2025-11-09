@@ -1,0 +1,1 @@
+{"test_accuracy": 0.9970257878303528, "test_loss": 0.017713135108351707, "num_classes": 37, "total_samples": 20170, "asl_samples": 10444, "isl_samples": 9726, "training_samples": 14119, "validation_samples": 3025, "test_samples": 3026, "dataset_ratio": "ASL: 51.78%, ISL: 48.22%"}
