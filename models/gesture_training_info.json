@@ -1,9 +1,9 @@
 {
-  "test_accuracy": 0.9473684430122375,
-  "test_loss": 0.2065838724374771,
-  "num_classes": 10,
-  "total_samples": 250,
-  "train_samples": 175,
-  "val_samples": 37,
-  "test_samples": 38
+  "test_accuracy": 0.9298245906829834,
+  "test_loss": 0.300984263420105,
+  "num_classes": 15,
+  "total_samples": 375,
+  "train_samples": 262,
+  "val_samples": 56,
+  "test_samples": 57
 }

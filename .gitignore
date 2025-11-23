@@ -18,3 +18,6 @@ __pycache__/
 *.pyc
 .vscode/
 .DS_Store
+
+
+og_models/
