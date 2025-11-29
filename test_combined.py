@@ -973,7 +973,8 @@ class UnifiedSignGestureSystem:
             'gesture': {
                 'buffer_len': 5,
                 'stability': 1.0,
-                'gesture_cooldown': 1.2
+                'gesture_cooldown': 1.2,
+                'min_hold_time': 0.9 
             }
         }
         # initialize params
@@ -1067,6 +1068,7 @@ class UnifiedSignGestureSystem:
         self.stability_threshold = params.get('stability', 0.7)
         if mode == 'gesture':
             self.gesture_cooldown = params.get('gesture_cooldown', 1.2)
+            self.min_hold_time = params.get('min_hold_time', 0.5)
         # sign hold defaults
         self.min_hold_time_letter = params.get('min_hold_letter', 0.8)
         self.min_hold_time = params.get('min_hold_word', 1.5) if mode == 'sign' else 0.5
@@ -1277,6 +1279,20 @@ class UnifiedSignGestureSystem:
                 return
         else:
             # gesture mode: handle cooldowns
+            hold_target = getattr(self, 'min_hold_time', 0.5)
+            if self.current_stable_sign != prediction:
+                # start tracking new gesture
+                self.current_stable_sign = prediction
+                self.stable_sign_start_time = current_time
+                # push hold progress immediately (optional)
+                self.prediction_queue.put({'cmd': 'hold_progress', 'prediction': prediction, 'progress': 0})
+                return
+            # check hold duration
+            hold_duration = current_time - self.stable_sign_start_time
+            if hold_duration < hold_target:
+                progress = int((hold_duration / hold_target) * 100)
+                self.prediction_queue.put({'cmd': 'hold_progress', 'prediction': prediction, 'progress': progress})
+                return
             if prediction == self.last_prediction:
                 if (current_time - self.last_prediction_time) < self.prediction_cooldown:
                     return
